@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+    <link href="/css/styles.css" rel ="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, <%= user.username %>!</h2>
+
+  <h3>Your Tasks</h3>
+  <ul>
+    <% tasks.forEach(task => { %>
+      <li>
+        <strong><%= task.title %></strong>: <%= task.description %>
+        [<%= task.status %>]
+      </li>
+    <% }) %>
+  </ul>
+
+  <form action="/tasks" method="POST">
+  <h3>Add New Task</h3>
+  <input type="text" name="title" placeholder="Title" required />
+  <input type="text" name="description" placeholder="Description" required />
+  <select name="status">
+    <option value="Pending">Pending</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Completed">Completed</option>
+  </select>
+  <button type="submit">Add Task</button>
+</form>
+    
+
+  <br />
+  <a href="/auth/logout">Logout</a>
+
+    </div>
+  
+</body>
+</html>
+
+
